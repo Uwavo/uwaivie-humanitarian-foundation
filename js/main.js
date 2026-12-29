@@ -150,6 +150,133 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('confirm-currency').textContent = currency;
   });
 
+  /* ---- Live Field Log (data lives in js/updates.js) ---- */
+  const logSection = document.getElementById('impact');
+  const logGrid = logSection.querySelector('.fl-grid');
+  const logFilters = logSection.querySelector('.fl-filters');
+  const loadMoreBtn = document.getElementById('fl-load-more');
+  const PAGE_SIZE = 3;
+  const ALL = 'All Updates';
+  let activeCategory = ALL;
+  let shown = PAGE_SIZE;
+
+  // Built with textContent (not innerHTML) so quotes and "&" in the data are safe.
+  function el(tag, cls, text) {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  // Shows the photo, or a clean placeholder when no image is set or the file is missing.
+  function setPhoto(box, src, alt) {
+    box.classList.remove('fl-media--empty');
+    const old = box.querySelector('img');
+    if (old) old.remove();
+    if (!src) { box.classList.add('fl-media--empty'); return; }
+    const img = document.createElement('img');
+    img.alt = alt;
+    img.loading = 'lazy';
+    img.addEventListener('error', () => { img.remove(); box.classList.add('fl-media--empty'); });
+    img.src = src;
+    box.prepend(img);
+  }
+
+  function badgeFor(update, extraClass) {
+    return el('span', 'fl-badge fl-badge--' + update.status.toLowerCase() + (extraClass ? ' ' + extraClass : ''), update.status);
+  }
+
+  function buildCard(update) {
+    const card = el('article', 'fl-card');
+
+    const media = el('div', 'fl-media');
+    media.append(badgeFor(update));
+    setPhoto(media, update.image, update.title);
+
+    const meta = el('div', 'fl-meta');
+    meta.append(el('span', 'fl-category', update.category));
+
+    const body = el('div', 'fl-body');
+    body.append(
+      meta,
+      el('h3', '', update.title),
+      el('p', 'fl-where', update.date + ' · ' + update.location),
+      el('p', 'fl-summary', update.summary),
+      el('span', 'fl-metric', update.metrics)
+    );
+    const read = el('button', 'fl-read', 'Read Field Note →');
+    read.type = 'button';
+    read.addEventListener('click', () => openNote(update));
+    body.append(read);
+
+    card.append(media, body);
+    return card;
+  }
+
+  function renderLog() {
+    const matches = FIELD_UPDATES.filter(u => activeCategory === ALL || u.category === activeCategory);
+    logGrid.replaceChildren(...matches.slice(0, shown).map(buildCard));
+    loadMoreBtn.hidden = shown >= matches.length;
+  }
+
+  function renderFilters() {
+    const categories = [ALL, ...new Set(FIELD_UPDATES.map(u => u.category))];
+    logFilters.replaceChildren(...categories.map(name => {
+      const pill = el('button', 'fl-pill', name);
+      pill.type = 'button';
+      pill.setAttribute('aria-pressed', name === activeCategory);
+      pill.addEventListener('click', () => {
+        activeCategory = name;
+        shown = PAGE_SIZE;
+        logFilters.querySelectorAll('.fl-pill').forEach(p => p.setAttribute('aria-pressed', p === pill));
+        renderLog();
+      });
+      return pill;
+    }));
+  }
+
+  loadMoreBtn.addEventListener('click', () => { shown += PAGE_SIZE; renderLog(); });
+
+  /* ---- Field Note modal ---- */
+  const noteOverlay = document.querySelector('.note-overlay');
+  const noteClose = noteOverlay.querySelector('.note-close');
+  let noteOpener = null;
+
+  function openNote(update) {
+    noteOpener = document.activeElement;
+    setPhoto(noteOverlay.querySelector('.note-media'), update.image, update.title);
+    const badge = noteOverlay.querySelector('.note-badge');
+    badge.className = 'fl-badge note-badge fl-badge--' + update.status.toLowerCase();
+    badge.textContent = update.status;
+    noteOverlay.querySelector('.note-category').textContent = update.category;
+    noteOverlay.querySelector('#note-title').textContent = update.title;
+    noteOverlay.querySelector('.note-where').textContent = update.date + ' · ' + update.location;
+    noteOverlay.querySelector('.note-story').textContent = update.story || update.summary;
+    noteOverlay.querySelector('.note-metric').textContent = update.metrics;
+    noteOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    noteClose.focus();
+  }
+
+  function closeNote() {
+    noteOverlay.classList.remove('active');
+    document.body.style.overflow = '';
+    if (noteOpener) noteOpener.focus();
+  }
+
+  noteClose.addEventListener('click', closeNote);
+  noteOverlay.addEventListener('click', e => { if (e.target === noteOverlay) closeNote(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && noteOverlay.classList.contains('active')) closeNote();
+  });
+
+  if (FIELD_UPDATES.length) {
+    renderFilters();
+    renderLog();
+  } else {
+    logSection.hidden = true;
+  }
+
   /* ---- Logo fallback ---- */
   document.querySelectorAll('.logo-img').forEach(img => {
     img.addEventListener('error', () => {

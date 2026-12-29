@@ -488,6 +488,176 @@ ul { list-style: none; }
   .news-body { padding: 16px; }
 }
 
+/* ---------- Live Field Log ---------- */
+[hidden] { display: none !important; }
+
+.field-log { padding: 80px 0; background: var(--off-white); border-top: 1px solid var(--gray-100); }
+
+.fl-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 36px;
+}
+.fl-pill {
+  padding: 8px 20px;
+  border-radius: 999px;
+  border: 2px solid var(--gray-300);
+  background: var(--white);
+  color: var(--gray-700);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.fl-pill:hover { border-color: var(--gold); color: var(--charcoal); }
+.fl-pill[aria-pressed="true"] {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: var(--white);
+}
+
+.fl-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.fl-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border-radius: var(--radius);
+  border-top: 4px solid var(--gold);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+.fl-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+
+/* Photo area. If the image file is missing, JS adds .fl-media--empty and this
+   clean placeholder shows instead. */
+.fl-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: var(--gradient-hero);
+  overflow: hidden;
+}
+.fl-media img { width: 100%; height: 100%; object-fit: cover; }
+.fl-media--empty::after {
+  content: "Photo coming soon";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-light);
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.05rem;
+}
+.fl-media .fl-badge { position: absolute; top: 12px; left: 12px; }
+
+.fl-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 0.68rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.fl-badge--ongoing { background: var(--gold); color: var(--charcoal); }
+.fl-badge--completed { background: #1E5C3A; color: var(--white); }
+
+.fl-body { display: flex; flex-direction: column; flex: 1; padding: 20px; }
+.fl-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 8px; }
+.fl-category {
+  color: var(--crimson);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.fl-body h3 { font-size: 1.05rem; margin-bottom: 6px; }
+.fl-where { font-size: 0.8rem; color: var(--gray-500); margin-bottom: 10px; }
+.fl-summary { font-size: 0.9rem; color: var(--gray-700); margin-bottom: 16px; }
+.fl-metric {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: 6px;
+  background: rgba(212, 155, 39, 0.15);
+  color: #7A5300;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+.fl-read {
+  margin-top: auto;
+  padding-top: 16px;
+  align-self: flex-start;
+  background: none;
+  border: none;
+  color: var(--crimson);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.fl-read:hover { color: var(--crimson-dark); text-decoration: underline; }
+.fl-metric + .fl-read { padding-top: 14px; }
+
+.fl-more { text-align: center; margin-top: 36px; }
+
+@media (max-width: 860px) { .fl-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .fl-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Field Note Modal ---------- */
+.note-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  z-index: 2000;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+.note-overlay.active { display: flex; }
+.note {
+  position: relative;
+  background: var(--white);
+  border-radius: var(--radius);
+  max-width: 640px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+}
+.note-media { aspect-ratio: 16 / 9; }
+.note-media .fl-badge { display: none; }
+.note-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(17,17,17,0.7);
+  color: var(--white);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.note-close:hover { background: var(--crimson); }
+.note-body { padding: 24px; }
+.note-body h3 { font-size: 1.3rem; margin-bottom: 6px; }
+.note-story { color: var(--gray-700); margin: 12px 0 18px; }
+
 /* ---------- Donation Modal ---------- */
 .modal-overlay {
   display: none;

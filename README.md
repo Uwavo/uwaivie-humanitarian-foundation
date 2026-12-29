@@ -16,6 +16,7 @@ The official website of the **UWAIVIE Humanitarian Foundation**, a humanitarian 
   - Shelter, Widows & Vulnerable Family Support
 - **Featured campaign progress tracker:** "Hope For Every Home", with a progress bar and amounts raised in NGN and USD.
 - **Upcoming events & field updates:** outreach events and the latest news from the field.
+- **Live Field Log ("Our Impact"):** filterable cards of past and ongoing outreach with "Load More Updates" and a "Read Field Note" pop-up, all driven by one data file (`js/updates.js`).
 - **Interactive multi-currency donation modal:** switch between `₦` NGN and `$` USD, with preset amounts per currency and one-time or recurring gifts.
 
 > **Note:** the donation flow is currently front-end only. No payment is processed. See the roadmap below.
@@ -28,11 +29,21 @@ uwaivie-humanitarian-foundation/
 ├── css/
 │   └── styles.css    # Styles and brand color system
 ├── js/
-│   └── main.js       # Interactions and donation modal logic
+│   ├── main.js       # Interactions, donation modal, Field Log rendering
+│   └── updates.js    # Field Log data: edit this to post updates
 ├── assets/
-│   └── logo.png      # Foundation logo
+│   ├── logo.png      # Foundation logo
+│   └── updates/      # Outreach photos for the Field Log
 └── README.md
 ```
+
+## How to Post a New Field Update
+
+1. **Add the photo:** save it in `assets/updates/` (e.g. `assets/updates/abuja-health-camp.jpg`). Until a photo exists, the card shows a clean "Photo coming soon" placeholder.
+2. **Add the entry:** open `js/updates.js`, copy the template from the comment at the top, paste it at the **top** of `FIELD_UPDATES` (newest first) and fill in `status`, `date`, `location`, `category`, `title`, `summary`, `image` and `metrics`. Give it a new unique `id`.
+3. **Save and refresh:** the card appears in the Field Log. A new `category` name gets its own filter button automatically.
+
+> The four entries that ship in `js/updates.js` are sample placeholders. Replace them with real outreach before launch.
 
 ## How to Run Locally
 

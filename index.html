@@ -23,6 +23,7 @@
         <a href="#mission">Our Mission</a>
         <a href="#programs">Core Programs</a>
         <a href="#campaigns">Campaigns</a>
+        <a href="#impact">Our Impact</a>
         <a href="#events">Events</a>
         <a href="#news">News</a>
       </nav>
@@ -37,6 +38,7 @@
       <a href="#mission">Our Mission</a>
       <a href="#programs">Core Programs</a>
       <a href="#campaigns">Campaigns</a>
+      <a href="#impact">Our Impact</a>
       <a href="#events">Events</a>
       <a href="#news">News</a>
       <button class="btn btn-primary" data-donate>Donate Now</button>
@@ -187,6 +189,40 @@
       </div>
     </div>
   </section>
+
+  <!-- ===== LIVE FIELD LOG (content comes from js/updates.js) ===== -->
+  <section class="field-log" id="impact">
+    <div class="container">
+      <div class="section-title reveal">
+        <div class="gold-line"></div>
+        <h2>What We've Done: Live Field Log</h2>
+        <p>A running record of our outreach across Nigeria, from the field to the families we serve.</p>
+      </div>
+      <div class="fl-filters" role="group" aria-label="Filter updates by category"></div>
+      <div class="fl-grid" aria-live="polite"></div>
+      <div class="fl-more">
+        <button type="button" class="btn btn-gold" id="fl-load-more" hidden>Load More Updates</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FIELD NOTE MODAL ===== -->
+  <div class="note-overlay" role="dialog" aria-modal="true" aria-labelledby="note-title">
+    <div class="note">
+      <button type="button" class="note-close" aria-label="Close field note">&times;</button>
+      <div class="fl-media note-media"></div>
+      <div class="note-body">
+        <div class="fl-meta">
+          <span class="fl-badge note-badge"></span>
+          <span class="fl-category note-category"></span>
+        </div>
+        <h3 id="note-title"></h3>
+        <p class="fl-where note-where"></p>
+        <p class="note-story"></p>
+        <span class="fl-metric note-metric"></span>
+      </div>
+    </div>
+  </div>
 
   <!-- ===== EVENTS & NEWS ===== -->
   <section class="events-news" id="events">
@@ -339,6 +375,7 @@
     </div>
   </footer>
 
+  <script src="js/updates.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
