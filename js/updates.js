@@ -14,7 +14,7 @@
 
    TEMPLATE (copy from the { to the },)
    {
-     id: 2,                                   // unique number, never reuse one
+     id: 6,                                   // unique number, never reuse one
      status: "COMPLETED",                     // "COMPLETED" or "ONGOING"
      date: "Month Year",
      location: "Town / State, Nigeria",
@@ -48,9 +48,57 @@ const FIELD_UPDATES = [
     location: "Nigeria",
     category: "Orphanage and Humanitarian Support",
     title: "December Orphanage Outreach",
-    summary: "Our December outreach included the distribution of food items and cash gifts to orphanages, bringing relief, encouragement and smiles to children in need.",
+    summary: "Extended love and practical assistance to orphanages through the distribution of food items and cash gifts, bringing relief, encouragement, and smiles to children in need.",
     story: "",
     image: "assets/updates/december-outreach.jpg",
     metrics: "Food Items & Cash Gifts"
+  },
+  {
+    id: 2,
+    status: "ONGOING",
+    date: "Ongoing Initiative",
+    location: "Nigeria",
+    category: "Education for Every Child",
+    title: "Back-to-School & Educational Supplies Support",
+    summary: "Supporting disadvantaged children with school bags, writing materials, educational supplies, and assistance with school fees while advocating for the return of out-of-school children to the classroom.",
+    story: "",
+    image: "assets/updates/education-support.jpg",
+    metrics: "School Supplies & Fees Support"
+  },
+  {
+    id: 3,
+    status: "ONGOING",
+    date: "Ongoing Initiative",
+    location: "Nigeria",
+    category: "Healthcare and Sickle Cell Support",
+    title: "Sickle Cell Care & Children's Health Support",
+    summary: "Reaching out to children living with sickle cell disease, offering practical assistance and dedicated support to improve their well-being and quality of life.",
+    story: "",
+    image: "assets/updates/sickle-cell-support.jpg",
+    metrics: "Sickle Cell Assistance"
+  },
+  {
+    id: 4,
+    status: "ONGOING",
+    date: "Ongoing Initiative",
+    location: "Nigeria",
+    category: "Child Protection and Girls' Empowerment",
+    title: "Girls' Empowerment & Child Protection Intervention",
+    summary: "Supporting vulnerable girls and children affected by abuse through empowerment initiatives, training, and interventions that promote safety, dignity, confidence, and a better future.",
+    story: "",
+    image: "assets/updates/girls-empowerment.jpg",
+    metrics: "Safety, Training & Dignity"
+  },
+  {
+    id: 5,
+    status: "ONGOING",
+    date: "Ongoing Initiative",
+    location: "Nigeria",
+    category: "Women Empowerment and Skills Development",
+    title: "Women's Skills Development & Financial Independence",
+    summary: "Providing opportunities for women to acquire valuable skills, participate in empowerment programmes, and develop the capacity to become financially independent and contribute meaningfully to society.",
+    story: "",
+    image: "assets/updates/women-empowerment.jpg",
+    metrics: "Skills & Economic Empowerment"
   }
 ];

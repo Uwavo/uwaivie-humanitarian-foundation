@@ -38,6 +38,20 @@ uwaivie-humanitarian-foundation/
 └── README.md
 ```
 
+## Field Log Photos Needed
+
+Each Field Log entry already points to a photo file. Save the owner's photos in `assets/updates/` using these **exact** filenames (lowercase, `.jpg`) and they will appear automatically. Until then, each card shows a "Photo coming soon" placeholder.
+
+| Filename | Field Log entry | Area of Impact |
+|---|---|---|
+| `december-outreach.jpg` | December Orphanage Outreach | Orphanage and Humanitarian Support |
+| `education-support.jpg` | Back-to-School & Educational Supplies Support | Education for Every Child |
+| `sickle-cell-support.jpg` | Sickle Cell Care & Children's Health Support | Healthcare and Sickle Cell Support |
+| `girls-empowerment.jpg` | Girls' Empowerment & Child Protection Intervention | Child Protection and Girls' Empowerment |
+| `women-empowerment.jpg` | Women's Skills Development & Financial Independence | Women Empowerment and Skills Development |
+
+Landscape photos work best; the cards crop them to a 16:10 frame.
+
 ## How to Post a New Field Update
 
 1. **Add the photo:** save it in `assets/updates/` (e.g. `assets/updates/december-outreach.jpg`). Until a photo exists, the card shows a clean "Photo coming soon" placeholder.
@@ -59,6 +73,6 @@ Then open <http://localhost:8080> in your browser.
 ## Next Steps / Roadmap
 
 - [ ] Replace the `[Insert Official Nigerian Address]`, `[Insert Official Email]` and `[Insert Official Phone / WhatsApp]` placeholders in `index.html` (footer and pledge modal)
-- [ ] Add the December outreach photo as `assets/updates/december-outreach.jpg`
+- [ ] Add the five Field Log photos listed in [Field Log Photos Needed](#field-log-photos-needed)
 - [ ] Add volunteer registration
 - [ ] Integrate live Paystack / Flutterwave payments in the pledge modal
