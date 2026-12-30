@@ -1,4 +1,4 @@
-/* UWAIVIE Humanitarian Foundation — Main JS */
+/* Uwaivie Foundation — Main JS */
 
 document.addEventListener('DOMContentLoaded', () => {
 
