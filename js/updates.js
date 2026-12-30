@@ -71,8 +71,8 @@ const FIELD_UPDATES = [
     date: "Ongoing Initiative",
     location: "Nigeria",
     category: "Healthcare and Sickle Cell Support",
-    title: "Sickle Cell Care & Children's Health Support",
-    summary: "Reaching out to children living with sickle cell disease, offering practical assistance and dedicated support to improve their well-being and quality of life.",
+    title: "Healthcare & Sickle Cell Support",
+    summary: "Reaching out to children living with sickle cell disease, offering assistance and support to improve their well-being and quality of life.",
     story: "",
     image: "assets/updates/sickle-cell-support.jpg",
     metrics: "Sickle Cell Assistance"

@@ -457,14 +457,17 @@ ul { list-style: none; }
   color: var(--white);
 }
 
+/* Up to 3 cards per row; every row, including a short last one, is centred
+   (e.g. 5 cards = 3 on top, 2 centred below). */
 .fl-grid {
-  display: grid;
-  /* up to 3 per row; fewer cards stay centred */
-  grid-template-columns: repeat(auto-fit, minmax(280px, 370px));
+  display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 24px;
 }
 .fl-card {
+  flex: 1 1 300px;
+  max-width: 370px;
   display: flex;
   flex-direction: column;
   background: var(--white);
@@ -551,7 +554,6 @@ ul { list-style: none; }
 
 .fl-more { text-align: center; margin-top: 36px; }
 
-@media (max-width: 560px) { .fl-grid { grid-template-columns: 1fr; } }
 
 /* ---------- Field Note Modal ---------- */
 .note-overlay {

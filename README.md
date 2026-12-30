@@ -46,7 +46,7 @@ Each Field Log entry already points to a photo file. Save the owner's photos in 
 |---|---|---|
 | `december-outreach.jpg` | December Orphanage Outreach | Orphanage and Humanitarian Support |
 | `education-support.jpg` | Back-to-School & Educational Supplies Support | Education for Every Child |
-| `sickle-cell-support.jpg` | Sickle Cell Care & Children's Health Support | Healthcare and Sickle Cell Support |
+| `sickle-cell-support.jpg` | Healthcare & Sickle Cell Support | Healthcare and Sickle Cell Support |
 | `girls-empowerment.jpg` | Girls' Empowerment & Child Protection Intervention | Child Protection and Girls' Empowerment |
 | `women-empowerment.jpg` | Women's Skills Development & Financial Independence | Women Empowerment and Skills Development |
 
